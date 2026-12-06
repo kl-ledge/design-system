@@ -1,0 +1,9 @@
+.ds-kbd {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  min-width: 18px; height: 18px; padding: 0 5px; border-radius: 6px;
+  border: 1px solid var(--input); background: transparent; color: var(--muted-foreground);
+  font-size: var(--text-xs); line-height: 1; font-weight: 500; white-space: nowrap;
+}
+.ds-kbd[data-accent="true"] { border-color: transparent; background: var(--primary-hover); color: var(--primary-foreground); }
+/* A key shown inside a coloured button borrows the button's ink, or it would be coral on coral. */
+.ds-btn .ds-kbd, .ds-decision__choice .ds-kbd { background: color-mix(in srgb, currentColor 16%, transparent); border-color: transparent; color: inherit; }

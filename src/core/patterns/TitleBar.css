@@ -1,0 +1,22 @@
+/* Atelier: the bar is part of the bench (no fill of its own, no line under it), 38 px high; the window buttons span its height. */
+.ds-titlebar {
+  height: 38px; flex-shrink: 0; display: flex; align-items: stretch; box-sizing: border-box; user-select: none;
+  background: var(--at-bench); color: var(--sidebar-foreground);
+  -webkit-app-region: drag; app-region: drag;
+}
+.ds-titlebar__leading, .ds-titlebar__actions { display: flex; align-items: center; flex-shrink: 0; -webkit-app-region: no-drag; app-region: no-drag; }
+.ds-titlebar__leading { padding-left: var(--space-3); }
+.ds-titlebar__actions { gap: 2px; padding: 0 var(--space-2); }
+.ds-titlebar__title { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 0 var(--space-4); font-size: var(--text-base); font-weight: 650; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.ds-titlebar__caps { display: flex; align-self: stretch; margin: 0 calc(-1 * var(--space-2)) 0 6px; }
+.ds-titlebar__caps button {
+  width: 46px; height: 100%; display: grid; place-items: center; padding: 0; border: 0; cursor: default;
+  background: transparent; color: var(--foreground);
+}
+.ds-titlebar__caps button:hover { background: color-mix(in srgb, var(--foreground) 8%, transparent); }
+.ds-titlebar__caps button:active { background: color-mix(in srgb, var(--foreground) 5%, transparent); }
+.ds-titlebar__caps button[data-close="true"]:hover { background: var(--close-hover); color: var(--close-fg); }
+.ds-titlebar__caps button:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+.ds-titlebar__caps svg { width: 10px; height: 10px; stroke: currentColor; fill: none; stroke-width: 1; shape-rendering: crispEdges; }
+@media (max-width: 850px) { .ds-titlebar__caps button { width: 38px; } }

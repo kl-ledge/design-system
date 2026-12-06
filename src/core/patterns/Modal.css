@@ -1,0 +1,23 @@
+.ds-modal__backdrop {
+  position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: var(--space-5);
+  background: color-mix(in srgb, var(--background) 65%, transparent); backdrop-filter: blur(5px);
+}
+.ds-modal {
+  width: 480px; max-width: 100%; max-height: 90vh; overflow: auto; background: var(--popover); color: var(--popover-foreground, var(--foreground));
+  border: 1px solid var(--input); border-radius: var(--radius-xl); box-shadow: var(--shadow-overlay);
+  animation: ds-modal-in var(--dur-pop) var(--ease-pop);
+}
+.ds-modal:focus { outline: none; }
+.ds-modal__head { display: flex; align-items: center; justify-content: space-between; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border); }
+.ds-modal__title { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--text-lg); font-weight: 500; }
+.ds-modal__title > svg { flex-shrink: 0; color: var(--muted-foreground); }
+.ds-modal__close {
+  display: grid; place-items: center; width: var(--control-xs); height: var(--control-xs); border: 0; border-radius: var(--radius-sm);
+  background: transparent; color: var(--muted-foreground); cursor: pointer; transition: background-color var(--dur-hover) var(--ease-out);
+}
+.ds-modal__close:hover { background: var(--accent); color: var(--foreground); }
+.ds-modal__close:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.ds-modal__body { padding: var(--space-4); font-size: var(--text-base); }
+.ds-modal__foot { display: flex; justify-content: flex-end; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-top: 1px solid var(--border); }
+@keyframes ds-modal-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .ds-modal { animation: none; } }

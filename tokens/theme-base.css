@@ -1,0 +1,42 @@
+/* Theme "base": the pre-Atelier look (shadcn neutral + red primary, radii 6/8/10/14), Ledge v0.73.0's tokens.css
+   as it is without the skin. Opt-in: set data-skin="base" on <html> (base.css imports this file after tokens.css; keep that order).
+   It overrides only what the Atelier skin sets; status, terminal ANSI and shadow tokens stay those of tokens.css.
+   The --at-* ladder is mapped onto the matching neutral surfaces so components that read it stay coherent. */
+:root[data-skin="base"] {
+  --background: oklch(1 0 0); --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0); --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0); --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.505 0.213 27.518); --primary-foreground: oklch(0.971 0.013 17.38); --primary-hover: oklch(0.444 0.177 26.899);
+  --secondary: oklch(0.967 0.001 286.375); --secondary-foreground: oklch(0.21 0.006 285.885);
+  --muted: oklch(0.97 0 0); --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0); --accent-foreground: oklch(0.205 0 0);
+  --border: oklch(0.922 0 0); --input: oklch(0.922 0 0); --ring: oklch(0.708 0 0);
+  --radius-sm: 6px; --radius-md: 8px; --radius-lg: 10px; --radius-xl: 14px; --at-gap: 0px; --radius-seg: 8px;
+  --sidebar: oklch(0.985 0 0); --sidebar-foreground: oklch(0.145 0 0); --sidebar-primary: oklch(0.577 0.245 27.325);
+  --sidebar-primary-foreground: oklch(0.971 0.013 17.38); --sidebar-accent: oklch(0.97 0 0); --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0); --sidebar-ring: oklch(0.708 0 0);
+  --well: oklch(0.97 0 0);
+  --term-bg: oklch(0.99 0 0); --term-fg: oklch(0.22 0 0); --term-cursor: oklch(0.145 0 0);
+  --ide-tab-front: #cc5241;
+  --at-pane: var(--sidebar); --at-side: var(--sidebar); --at-well: var(--well); --at-bench: var(--well); --at-card: var(--card);
+  --at-raise: var(--accent); --at-field: var(--background); --at-ink: var(--foreground); --at-ink2: var(--muted-foreground);
+  --at-line: var(--border); --at-line2: var(--input); --at-line3: var(--ring);
+  --at-coral: var(--sidebar-primary); --at-coral-ink: var(--sidebar-primary-foreground); --at-warning-ink: #241005;
+}
+:root[data-skin="base"][data-theme="dark"] {
+  --background: oklch(0.145 0 0); --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0); --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0); --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.444 0.177 26.899); --primary-foreground: oklch(0.971 0.013 17.38); --primary-hover: oklch(0.396 0.141 25.723);
+  --secondary: oklch(0.274 0.006 286.033); --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0); --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0); --accent-foreground: oklch(0.985 0 0);
+  --border: #ffffff1a; --input: #ffffff26; --ring: oklch(0.556 0 0);
+  --sidebar: oklch(0.205 0 0); --sidebar-foreground: oklch(0.985 0 0); --sidebar-primary: oklch(0.637 0.237 25.331);
+  --sidebar-primary-foreground: oklch(0.971 0.013 17.38); --sidebar-accent: oklch(0.269 0 0); --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: #ffffff1a; --sidebar-ring: oklch(0.556 0 0);
+  --well: oklch(0.145 0 0);
+  --term-bg: #0c0c0d; --term-fg: #e5e5e5; --term-cursor: oklch(0.985 0 0);
+  --ide-tab-front: #ea6a58;
+  --at-warning-ink: #1e1400;
+}

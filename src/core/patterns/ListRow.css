@@ -1,0 +1,16 @@
+.ds-lrow {
+  display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: 44px; box-sizing: border-box;
+  padding: var(--space-2) var(--space-3); text-align: left; font: inherit; color: var(--foreground);
+  background: transparent; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  transition: background-color var(--dur-hover) var(--ease-out);
+}
+button.ds-lrow { cursor: pointer; }
+button.ds-lrow:hover { background: var(--sidebar-accent); }
+button.ds-lrow:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--ring); border-radius: var(--radius-sm); }
+/* The row one is on (Atelier): raised and neutral, its title semi-bold; never coral, no line. */
+.ds-lrow[aria-current="true"] { background: var(--at-raise); color: var(--at-ink); }
+.ds-lrow[aria-current="true"] .ds-lrow__title { font-weight: 600; }
+.ds-lrow__leading { display: flex; align-items: center; flex-shrink: 0; }
+.ds-lrow__title { flex: 1; min-width: 0; font-size: var(--text-md); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-lrow__meta { flex-shrink: 0; font-size: var(--text-sm); color: var(--muted-foreground); white-space: nowrap; }
+.ds-lrow__trailing { display: flex; align-items: center; gap: var(--space-2); flex-shrink: 0; }

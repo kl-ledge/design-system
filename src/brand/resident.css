@@ -1,0 +1,58 @@
+/* The watcher's own deep red; the colour setting only reaches the halo (--ds-glow) and the antenna light (--ds-eye).
+   The hex fallbacks are the factory red. */
+.ds-resident{display:block;overflow:visible;--resident-top:#dd7f78;--resident-bottom:#a63c37;--resident-line:#f3c2bd;--resident-wall:#6a2422;--resident-slab:#cf6b64;--resident-eye:#2a0e0d;--resident-light:var(--ds-eye,#f0b2ac)}
+.ds-resident{--resident-glow:var(--ds-glow,#c45a54);--resident-glow-soft:var(--ds-glow-soft,#e39a94);filter:drop-shadow(0 0 1.5px color-mix(in srgb,var(--resident-glow) 40%,transparent)) drop-shadow(0 5px 12px color-mix(in srgb,var(--resident-glow) 18%,transparent))}
+.ds-resident[data-theme="light"]{--resident-glow:var(--ds-glow,#b04a44);--resident-glow-soft:var(--ds-glow-soft,#d98a84)}
+.ds-resident[data-large="false"]{filter:drop-shadow(0 0 1px color-mix(in srgb,var(--resident-glow) 45%,transparent))}
+.ds-resident[data-dnd="true"]{filter:none}
+.ds-resident[data-frozen="true"]{filter:grayscale(.85)}
+.ds-resident-halo-stage{position:relative;display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;isolation:isolate}
+.ds-resident-halo-stage .ds-resident{position:relative;z-index:1}
+.ds-resident-halo-stage::before,.ds-resident-halo-stage::after{content:"";position:absolute;border-radius:50%;pointer-events:none;transition:opacity .2s ease}
+.ds-resident-halo-stage::before{width:72px;height:72px;border:1px solid color-mix(in srgb,var(--resident-glow) 35%,transparent);background:radial-gradient(circle,color-mix(in srgb,var(--resident-glow) 17%,transparent),color-mix(in srgb,var(--resident-glow-soft) 10%,transparent) 45%,transparent 72%);box-shadow:0 0 10px color-mix(in srgb,var(--resident-glow) 17%,transparent)}
+.ds-resident-halo-stage::after{width:56px;height:56px;border:1px solid color-mix(in srgb,var(--resident-glow-soft) 45%,transparent);box-shadow:0 0 9px color-mix(in srgb,var(--resident-glow-soft) 19%,transparent)}
+.ds-resident-halo-stage:has(.ds-resident[data-theme="light"]){--resident-glow:var(--ds-glow,#b04a44);--resident-glow-soft:var(--ds-glow-soft,#d98a84)}
+.ds-resident-halo-stage[data-dnd="true"]::before,.ds-resident-halo-stage[data-frozen="true"]::before{opacity:.22}
+.ds-resident-halo-stage[data-dnd="true"]::after,.ds-resident-halo-stage[data-frozen="true"]::after{opacity:.35;box-shadow:none}
+.ds-resident-body{transform-origin:48px 60px;animation:resident-breathe 5.5s ease-in-out infinite}
+.ds-resident-pose{transform-origin:48px 60px;transform:rotate(var(--resident-tilt,0deg));transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.ds-resident-gaze{transform:translate(var(--resident-gx,0px),var(--resident-gy,0px));transition:transform .15s ease-out}
+.ds-resident-top{stop-color:var(--resident-top)}.ds-resident-bottom{stop-color:var(--resident-bottom)}.ds-resident-sheen{stop-color:#fff;stop-opacity:.22}
+.ds-resident-shell{stroke:var(--resident-line);stroke-width:1.2}
+.ds-resident-wall{fill:var(--resident-wall)}
+.ds-resident-slab{fill:var(--resident-slab);stroke:var(--resident-line);stroke-width:1}
+.ds-resident-rim{fill:none;stroke:var(--resident-light);stroke-width:1.3;stroke-linecap:round;opacity:.8}
+.ds-resident-antenna{fill:none;stroke:var(--resident-wall);stroke-width:2.4;stroke-linecap:round}
+.ds-resident-light{fill:var(--resident-light)}
+.ds-resident-eyes{fill:var(--resident-eye)}.ds-resident-glint{fill:#fff}
+.ds-resident-smile,.ds-resident-sleep{fill:none;stroke:var(--resident-eye);stroke-width:3;stroke-linecap:round;opacity:0}
+.ds-resident-hand{transform-origin:64px 56px}.ds-resident-blink{transform-origin:48px 41px}
+.ds-resident[data-gesture="blink"] .ds-resident-blink{animation:resident-blink .18s ease-in-out}
+.ds-resident[data-gesture="happy"] .ds-resident-eyes,.ds-resident[data-gesture="sleep"] .ds-resident-eyes{opacity:0}
+.ds-resident[data-gesture="happy"] .ds-resident-smile,.ds-resident[data-gesture="sleep"] .ds-resident-sleep{opacity:1}
+.ds-resident[data-gesture="boop"] .ds-resident-pose{animation:resident-boop .7s cubic-bezier(.22,1,.36,1)}
+.ds-resident[data-gesture="curious"] .ds-resident-pose{transform:rotate(-9deg)}
+.ds-resident[data-gesture="look"] .ds-resident-gaze{animation:resident-look 1.8s ease-in-out}
+.ds-resident[data-gesture="stretch"] .ds-resident-pose{animation:resident-stretch 1.6s ease-in-out}
+/* Asleep, the watcher sinks behind its ledge. */
+.ds-resident[data-gesture="sleep"] .ds-resident-pose{transform:translateY(6px) rotate(4deg)}
+.ds-resident[data-gesture="hello"] .ds-resident-hand{animation:resident-wave .55s ease-in-out 2}
+.ds-resident[data-gesture="tap"] .ds-resident-hand{animation:resident-tap .38s ease-in-out 3}
+.ds-resident[data-gesture="pulse"] .ds-resident-light{animation:resident-pulse .7s ease-in-out 2}
+.ds-resident[data-gesture="nod"] .ds-resident-pose{animation:resident-nod .7s ease-in-out}
+.ds-resident[data-gesture="yawn"] .ds-resident-pose{animation:resident-stretch 1.7s ease-in-out}
+.ds-resident[data-gesture="yawn"] .ds-resident-eyes{opacity:0}.ds-resident[data-gesture="yawn"] .ds-resident-sleep{opacity:1}
+.ds-resident[data-frozen="true"] .ds-resident-light{opacity:.25}
+.ds-resident[data-quiet="true"],.ds-resident[data-quiet="true"] *{animation:none!important;transition:none!important}
+.ds-resident[data-quiet="true"] .ds-resident-pose,.ds-resident[data-quiet="true"] .ds-resident-gaze{transform:none!important}
+[inert] .ds-resident,[inert] .ds-resident *, .ds-resident[data-frozen="true"],.ds-resident[data-frozen="true"] *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.ds-resident,.ds-resident *{animation:none!important;transition:none!important}.ds-resident-pose,.ds-resident-gaze{transform:none!important}}
+@keyframes resident-breathe{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-.7px) scaleY(1.015)}}
+@keyframes resident-blink{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.08)}}
+@keyframes resident-boop{0%,100%{transform:scale(1)}20%{transform:translateY(2px) scale(1.08,.88)}55%{transform:translateY(-6px) scale(.95,1.06)}80%{transform:translateY(1px) scale(1.02,.98)}}
+@keyframes resident-look{0%,100%{transform:translate(0,0)}25%,40%{transform:translate(-4px,-1px)}65%,80%{transform:translate(4px,-1px)}}
+@keyframes resident-stretch{0%,100%{transform:scale(1)}45%{transform:translateY(-4px) scale(.96,1.08)}75%{transform:scale(1.02,.98)}}
+@keyframes resident-wave{0%,100%{transform:translate(0,0)}25%,75%{transform:translate(4px,-15px) rotate(-12deg)}50%{transform:translate(6px,-17px) rotate(22deg)}}
+@keyframes resident-tap{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes resident-pulse{50%{filter:drop-shadow(0 0 4px var(--resident-light));opacity:.4}}
+@keyframes resident-nod{0%,100%{transform:rotate(0)}40%{transform:translateY(3px) rotate(5deg)}70%{transform:translateY(-1px) rotate(-2deg)}}

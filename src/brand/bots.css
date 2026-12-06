@@ -1,0 +1,276 @@
+/* Mascot materials and halo, moved out of the tokens: the brand layer owns them. Material follows the theme: Pebble (light) / Signal (dark).
+   A bot's own data-material wins over the root theme so its theme prop is authoritative. */
+@property --bot-shell-top { syntax: '<color>'; inherits: true; initial-value: #f0eee6; }
+@property --bot-shell-bottom { syntax: '<color>'; inherits: true; initial-value: #b7b7b0; }
+@property --bot-shell-line { syntax: '<color>'; inherits: true; initial-value: #ffffff99; }
+@property --bot-visor { syntax: '<color>'; inherits: true; initial-value: #22292b; }
+@property --bot-shine { syntax: '<color>'; inherits: true; initial-value: #ffffff77; }
+:root, :root[data-theme="light"], [data-material="pebble"] {
+  --bot-shell-top: #f0eee6; --bot-shell-bottom: #b7b7b0; --bot-shell-line: #ffffff99; --bot-visor: #22292b;
+  --bot-shine: #ffffff77;
+}
+:root[data-theme="dark"], [data-material="signal"] {
+  --bot-shell-top: #34434b; --bot-shell-bottom: #273238; --bot-shell-line: #859397; --bot-visor: #172124;
+  --bot-shine: #ffffff00;
+}
+/* Halo: a glow in the state's badge colour hugging the
+   silhouette. Full strength for a bot that waits or errs, softer for a live bot, none for done or read-only. */
+@property --bot-halo-a { syntax: '<number>'; inherits: false; initial-value: 0; }
+:root { --bot-halo-alpha: .55; --bot-halo-alpha-soft: .3; --bot-halo-spread: .32; }
+:root {
+  --bot-visor-line: #00000055; --bot-reflection: #ffffff; --bot-ground: #000000; --bot-readonly-line: #adb3b2;
+  --bot-eye-starting: #90c7f2; --bot-eye-working: #90c7f2; --bot-eye-approval: #f2b09c; --bot-eye-question: #f6d487;
+  --bot-eye-idle: #a9dfc7; --bot-eye-error: #ffab9f; --bot-eye-done: #a3aaa9;
+}
+
+/* Signal / Pebble mascots. Materials and eye colours are defined below; the halo reads the semantic --danger-text,
+   --warning, --info and --success of tokens.css; durations come from inline variables set by Bot. */
+
+.ds-bot {
+  display: block; flex-shrink: 0; overflow: visible;
+  transition:
+    --bot-shell-top var(--bot-material-ms, 240ms), --bot-shell-bottom var(--bot-material-ms, 240ms),
+    --bot-shell-line var(--bot-material-ms, 240ms), --bot-visor var(--bot-material-ms, 240ms),
+    --bot-shine var(--bot-material-ms, 240ms), opacity 180ms;
+}
+.ds-bot .ds-shell-top { stop-color: var(--bot-shell-top); }
+.ds-bot .ds-shell-bottom { stop-color: var(--bot-shell-bottom); }
+
+/* Layers */
+.ds-bot .ds-body {
+  transform-origin: 48px 72px;
+  animation: bot-breathe var(--bot-breath, 5.4s) ease-in-out infinite;
+  animation-delay: var(--bot-phase, 0s);
+}
+/* The working hop: a 480 ms hop inside a 3.6–4.4 s cycle on the group that wraps the body, so breathing and
+   the hop compose. Only data-hop="true" (working, not reduced/read-only/frozen/paused) animates; the simplified crop keeps it. */
+.ds-bot .ds-hop { transform-origin: 48px 86px; }
+.ds-bot[data-hop="true"] .ds-hop {
+  animation: bot-hop var(--bot-hop-cycle, 3.6s) linear infinite;
+  animation-delay: var(--bot-phase, 0s);
+}
+/* Reduced motion keeps the progress signal: the eyes pulse at the running-dot rhythm (not at ≤ 20 px). */
+.ds-bot[data-detailed="true"][data-reduced="true"][data-state="working"]:not([data-frozen="true"]):not([data-paused="true"]):not([data-readonly="true"]) .ds-eye-open {
+  animation: bot-pulse 1.2s ease-in-out infinite !important;
+}
+.ds-bot .ds-pose {
+  transform-origin: 48px 59px;
+  transform: rotate(var(--bot-tilt, 0deg)) translateY(var(--bot-lift, 0px));
+  transition: transform var(--bot-pose-ms, 300ms) var(--bot-ease);
+}
+.ds-bot .ds-gaze {
+  transform: translate(var(--bot-gx, 0px), var(--bot-gy, 0px));
+  transition: transform var(--bot-gaze-ms, 450ms) var(--bot-ease);
+}
+.ds-bot .ds-eye-blink { transform-origin: 48px 48px; }
+.ds-bot .ds-eye-open, .ds-bot .ds-eye-happy, .ds-bot .ds-eye-error, .ds-bot .ds-eye-sleep {
+  transform-origin: 48px 49px;
+  transition: opacity var(--bot-eye-ms, 260ms) var(--bot-ease), transform var(--bot-eye-ms, 260ms) var(--bot-ease);
+}
+.ds-bot .ds-eye-open { fill: var(--bot-eye); }
+.ds-bot .ds-eye-happy, .ds-bot .ds-eye-error, .ds-bot .ds-eye-sleep {
+  opacity: 0; fill: none; stroke: var(--bot-eye); stroke-width: 3.4; stroke-linecap: round;
+}
+.ds-bot .ds-visor { fill: var(--bot-visor); stroke: var(--bot-visor-line); stroke-width: 1; }
+.ds-bot .ds-shell { stroke: var(--bot-shell-line); stroke-width: .8; transition: stroke-width var(--bot-material-ms, 240ms); }
+.ds-bot .ds-shine { fill: none; stroke: var(--bot-shine); stroke-width: 1.25; stroke-linecap: round; }
+.ds-bot .ds-reflection { fill: var(--bot-reflection); opacity: .035; }
+.ds-bot .ds-ground { fill: var(--bot-ground); opacity: .16; }
+.ds-bot .ds-arm {
+  fill: var(--bot-shell-bottom); stroke: var(--bot-shell-line); stroke-width: .7;
+  transform-origin: 75px 66px; opacity: 0;
+  transition: transform var(--bot-pose-ms, 300ms) var(--bot-ease), opacity 180ms;
+}
+
+/* Logo-inspired bodies. Each harness has its own tint per material; the eyes and the halo keep the
+   semantic state colours. A bot without data-tool keeps the neutral tokens. */
+.ds-bot .ds-shell { stroke-linejoin: round; }
+.ds-bot .ds-cube-top { fill: var(--bot-shine); opacity: .35; }
+.ds-bot .ds-cube-side { fill: var(--bot-visor); opacity: .14; }
+.ds-bot .ds-cube-edge { fill: none; stroke: var(--bot-shell-line); stroke-width: 1; stroke-linejoin: round; opacity: .3; }
+.ds-bot[data-tool="claude"][data-material="signal"] { --bot-shell-top: #c78669; --bot-shell-bottom: #8c503d; --bot-shell-line: #e0ab8f; --bot-visor: #33231f; }
+.ds-bot[data-tool="claude"][data-material="pebble"] { --bot-shell-top: #eab69b; --bot-shell-bottom: #c8876a; --bot-shell-line: #f5d6c4; --bot-visor: #392824; }
+.ds-bot[data-tool="codex"][data-material="signal"] { --bot-shell-top: #7774ce; --bot-shell-bottom: #40488b; --bot-shell-line: #a9b1ee; --bot-visor: #20243f; }
+.ds-bot[data-tool="codex"][data-material="pebble"] { --bot-shell-top: #e0dffb; --bot-shell-bottom: #a5a5d8; --bot-shell-line: #eeedff; --bot-visor: #292b48; }
+.ds-bot[data-tool="cursor"][data-material="signal"] { --bot-shell-top: #656763; --bot-shell-bottom: #343733; --bot-shell-line: #bdc0b9; --bot-visor: #191d1a; }
+.ds-bot[data-tool="cursor"][data-material="pebble"] { --bot-shell-top: #faf9f3; --bot-shell-bottom: #babcb4; --bot-shell-line: #e3e4dc; --bot-visor: #232824; }
+.ds-bot[data-tool="omp"][data-material="signal"] { --bot-shell-top: #cf6bbd; --bot-shell-bottom: #6989bc; --bot-shell-line: #dba4df; --bot-visor: #2d213b; }
+.ds-bot[data-tool="omp"][data-material="pebble"] { --bot-shell-top: #f0bee3; --bot-shell-bottom: #a7c4e5; --bot-shell-line: #f8ddf4; --bot-visor: #34283e; }
+
+/* Material: Signal has a readable outline and no white shine; Pebble keeps a light shine and a matte gradient. */
+.ds-bot[data-material="signal"] .ds-shell { stroke-width: 1.5; }
+
+/* Expressions */
+.ds-bot[data-eyes="wide"] .ds-eye-open { transform: scaleY(1.2); }
+.ds-bot[data-eyes="happy"] .ds-eye-open, .ds-bot[data-eyes="error"] .ds-eye-open, .ds-bot[data-eyes="sleep"] .ds-eye-open { opacity: 0; }
+.ds-bot[data-eyes="happy"] .ds-eye-happy, .ds-bot[data-eyes="error"] .ds-eye-error, .ds-bot[data-eyes="sleep"] .ds-eye-sleep { opacity: 1; }
+/* Logo bots wear no visor: dark eyes sit on the shell and the state colour survives as a glint (and the halo). */
+.ds-bot .ds-eye-open { fill: var(--bot-visor); }
+.ds-bot :is(.ds-eye-happy, .ds-eye-error, .ds-eye-sleep) { stroke: var(--bot-visor); }
+.ds-bot .ds-eye-glint { fill: var(--bot-eye); transition: opacity var(--bot-eye-ms, 260ms) var(--bot-ease), fill var(--bot-eye-ms, 260ms) var(--bot-ease); }
+.ds-bot:is([data-eyes="happy"], [data-eyes="error"], [data-eyes="sleep"]) .ds-eye-glint { opacity: 0; }
+.ds-bot[data-eyes="wide"] .ds-eye-glint { transform: translateY(-1px); }
+.ds-bot[data-state="approval"] .ds-arm { opacity: 1; transform: rotate(-22deg) translateY(-5px); transition-delay: 180ms; }
+.ds-bot[data-state="done"] { opacity: .55; }
+.ds-bot[data-state="done"] .ds-body, .ds-bot[data-state="error"] .ds-body { animation: none; }
+
+/* Halo: two drop-shadows in the state colour (the badge's and the handle tick's) hugging the silhouette. Bot sets
+   --bot-size inline; the spread is a fraction of it, so the halo scales with the avatar and with the handle's zoom.
+   The ground shadow hides under a halo so it does not glow. A waiting bot's halo breathes: 5 s, strength only, offset
+   per bot like its breathing. Done, read-only and the `readonly` state carry no halo (data-halo is set by Bot). */
+.ds-bot[data-halo="true"] {
+  --bot-halo-r: calc(var(--bot-size, 32px) * var(--bot-halo-spread, .32));
+  filter:
+    drop-shadow(0 0 calc(var(--bot-halo-r) * .35) color-mix(in srgb, var(--bot-halo) calc(var(--bot-halo-a) * 170%), transparent))
+    drop-shadow(0 0 calc(var(--bot-halo-r) * .9) color-mix(in srgb, var(--bot-halo) calc(var(--bot-halo-a) * 90%), transparent));
+}
+.ds-bot[data-halo="true"] .ds-ground { opacity: 0; }
+.ds-bot[data-state="approval"], .ds-bot[data-state="error"] { --bot-halo: var(--danger-text); --bot-halo-a: var(--bot-halo-alpha); }
+.ds-bot[data-state="question"] { --bot-halo: var(--warning); --bot-halo-a: var(--bot-halo-alpha); }
+.ds-bot[data-state="starting"], .ds-bot[data-state="working"] { --bot-halo: var(--info); --bot-halo-a: var(--bot-halo-alpha-soft); }
+.ds-bot[data-state="idle"] { --bot-halo: var(--success); --bot-halo-a: var(--bot-halo-alpha-soft); }
+.ds-bot[data-halo="true"]:is([data-state="approval"], [data-state="question"]) {
+  animation: bot-halo-breathe 5s ease-in-out infinite;
+  animation-delay: var(--bot-phase, 0s);
+}
+
+/* Modifiers: read-only (dashed outline), frozen (connection lost), simplified (≤20 px head crop) */
+.ds-bot[data-readonly="true"] { opacity: .6; }
+.ds-bot[data-readonly="true"] .ds-shell { stroke: var(--bot-readonly-line); stroke-width: 1.3; stroke-dasharray: 3 3; }
+.ds-bot[data-readonly="true"] .ds-body { animation: none; }
+.ds-bot[data-frozen="true"] { opacity: .5; }
+.ds-bot[data-frozen="true"], .ds-bot[data-frozen="true"] * { animation-play-state: paused !important; }
+/* Inactive (inert) layers and explicitly paused views hold every loop in place, as a paused view. */
+[inert] .ds-bot, [inert] .ds-bot *, .ds-bot[data-paused="true"], .ds-bot[data-paused="true"] * { animation-play-state: paused !important; }
+.ds-bot[data-simplified="true"] :is(.ds-arm, .ds-shine, .ds-ground, .ds-cube-edge) { display: none; }
+.ds-bot[data-simplified="true"] .ds-eye-open { transform: scale(1.1); }
+.ds-bot[data-simplified="true"] .ds-body { animation: none; }
+
+/* Gestures, set by useBotMotion */
+.ds-bot[data-blink="true"] .ds-eye-blink { animation: bot-blink var(--bot-blink-ms, 180ms) ease-in-out; }
+.ds-bot[data-gesture="ask"] .ds-arm { animation: bot-ask var(--bot-ask-ms, 850ms) var(--bot-ease); }
+.ds-bot[data-gesture="nod"] .ds-pose { animation: bot-nod var(--bot-nod-ms, 650ms) var(--bot-ease); }
+
+/* Reduced motion: the reducedMotion prop or the OS preference (data-reduced), and the OS media query */
+.ds-bot[data-reduced="true"], .ds-bot[data-reduced="true"] * { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .ds-bot, .ds-bot * { animation: none !important; transition: none !important; }
+}
+
+/* Respiration 4.8–6.4 s: 0.7 SVG unit up, ±0.3°, 1.4 % vertical stretch */
+@keyframes bot-breathe {
+  0%, 100% { transform: translateY(0) rotate(-.3deg) scaleY(1); }
+  50% { transform: translateY(-.7px) rotate(.3deg) scaleY(1.014); }
+}
+/* 480 ms of a 3.6 s cycle = 13.3 %: anticipation squash, rise with stretch, land with squash, settle, then still. */
+@keyframes bot-hop {
+  0% { transform: translateY(0) scale(1, 1); animation-timing-function: ease-in; }
+  1.9% { transform: translateY(0) scale(1.06, .92); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  5.9% { transform: translateY(calc(var(--bot-hop, 8px) * -1)) scale(.96, 1.06); animation-timing-function: cubic-bezier(.6, 0, .9, .4); }
+  9.3% { transform: translateY(0) scale(1.05, .95); animation-timing-function: ease-out; }
+  11.5% { transform: translateY(0) scale(.99, 1.01); }
+  13.3%, 100% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes bot-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes bot-blink { 0%, 100% { transform: scaleY(1); } 45%, 60% { transform: scaleY(.08); } }
+@keyframes bot-halo-breathe { 0%, 100% { --bot-halo-a: var(--bot-halo-alpha, .55); } 50% { --bot-halo-a: calc(var(--bot-halo-alpha, .55) * .7); } }
+@keyframes bot-nod {
+  0%, 100% { transform: rotate(var(--bot-tilt, 0deg)) translateY(var(--bot-lift, 0px)); }
+  35% { transform: translateY(3px) rotate(5deg); }
+  65% { transform: translateY(-1px) rotate(-2deg); }
+}
+@keyframes bot-ask {
+  0%, 100% { transform: rotate(-22deg) translateY(-5px); }
+  35% { transform: rotate(-42deg) translateY(-7px); }
+  65% { transform: rotate(-16deg) translateY(-5px); }
+}
+
+/* Persistent layers compose transitions, tool signatures and interaction. */
+.ds-bot :is(.ds-arrival, .ds-signature, .ds-touch) { transform-origin: 48px 70px; }
+.ds-bot .ds-ground { transform-origin: 48px 90px; }
+.ds-bot[data-tool="claude"] { --bot-roll-pre: 0deg; --bot-roll-top: 0deg; --bot-roll-land: 5deg; }
+.ds-bot[data-tool="codex"] { --bot-roll-pre: -4deg; --bot-roll-top: 5deg; --bot-roll-land: 2deg; }
+.ds-bot[data-tool="cursor"] { --bot-roll-pre: -2deg; --bot-roll-top: 7deg; --bot-roll-land: 2deg; }
+.ds-bot[data-tool="omp"] { --bot-roll-pre: -2deg; --bot-roll-top: 2deg; --bot-roll-land: -2deg; }
+.ds-bot[data-detailed="true"][data-hop="true"] .ds-signature,
+.ds-bot[data-detailed="true"][data-hop="true"][data-halo="false"] .ds-ground {
+  animation-duration: var(--bot-hop-cycle, 3.6s);
+  animation-delay: var(--bot-phase, 0s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.ds-bot[data-detailed="true"][data-hop="true"] .ds-signature { animation-name: bot-signature; }
+.ds-bot[data-detailed="true"][data-hop="true"][data-halo="false"] .ds-ground { animation-name: bot-shadow; }
+.ds-bot[data-detailed="true"][data-hop="true"][data-transition="working"] .ds-hop { animation: none; }
+.ds-bot[data-detailed="true"][data-hop="true"][data-transition="working"] .ds-arrival { transform-origin: 48px 86px; animation: bot-entry-hop var(--bot-entry-hop-ms, 480ms) linear; }
+.ds-bot[data-detailed="true"][data-hop="true"][data-transition="working"] .ds-signature { animation: bot-entry-signature var(--bot-entry-hop-ms, 480ms) linear; }
+.ds-bot[data-detailed="true"][data-hop="true"][data-transition="working"][data-halo="false"] .ds-ground { animation: bot-entry-shadow var(--bot-entry-hop-ms, 480ms) linear; }
+.ds-bot[data-transition="question"] .ds-arrival { animation: bot-question var(--bot-arrival-ms, 500ms) var(--bot-ease); }
+.ds-bot[data-transition="question"] .ds-gaze { animation: bot-question-gaze var(--bot-question-ms, 650ms) var(--bot-ease); }
+.ds-bot[data-transition="idle"] .ds-arrival { animation: bot-idle-arrival var(--bot-arrival-ms, 500ms) var(--bot-ease); }
+.ds-bot[data-transition="error"] .ds-arrival { animation: bot-recoil var(--bot-arrival-ms, 500ms) var(--bot-ease); }
+.ds-bot[data-transition="done"] .ds-eye-blink { animation: bot-close var(--bot-arrival-ms, 500ms) ease-in-out; }
+.ds-bot[data-transition="done"] .ds-eye-open { animation: bot-close-open var(--bot-arrival-ms, 500ms) linear; }
+.ds-bot[data-transition="done"] .ds-eye-sleep { animation: bot-close-sleep var(--bot-arrival-ms, 500ms) linear; }
+.ds-bot[data-transition="done"] .ds-arrival { animation: bot-settle var(--bot-arrival-ms, 500ms) var(--bot-ease); }
+.ds-bot[data-touch="true"] .ds-touch { animation: bot-touch var(--bot-touch-ms, 360ms) var(--bot-ease); }
+.ds-bot[data-idle="look"] .ds-gaze { animation: bot-idle-look var(--bot-idle-ms, 1700ms) ease-in-out; }
+.ds-bot[data-idle="stretch"] .ds-arrival { animation: bot-stretch var(--bot-idle-ms, 1700ms) ease-in-out; }
+.ds-bot[data-idle="tilt"] .ds-arrival { animation: bot-idle-tilt var(--bot-idle-ms, 1700ms) ease-in-out; }
+.ds-bot[data-hover="true"] .ds-gaze { animation: none; transition-duration: 220ms; }
+/* A scaled full SVG also keeps only the work hop at ≤20 px. */
+.ds-bot[data-detailed="false"], .ds-bot[data-detailed="false"] * { animation: none !important; transition: none !important; }
+.ds-bot[data-detailed="false"][data-hop="true"] .ds-hop {
+  animation: bot-hop var(--bot-hop-cycle, 3.6s) linear infinite !important;
+  animation-delay: var(--bot-phase, 0s) !important;
+}
+.ds-bot[data-suspended="true"], .ds-bot[data-suspended="true"] * { animation-play-state: paused !important; transition: none !important; }
+.ds-bot[data-paused="true"] *, .ds-bot[data-frozen="true"] *, [inert] .ds-bot *, .ds-bot[data-readonly="true"] * { transition: none !important; }
+.ds-bot[data-readonly="true"] *, .ds-bot[data-reduced="true"] * { animation: none !important; }
+
+@keyframes bot-entry-hop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  14% { transform: scale(1.06,.92); animation-timing-function: cubic-bezier(.2,.7,.3,1); }
+  44% { transform: translateY(calc(var(--bot-hop) * -1)) scale(.96,1.06); animation-timing-function: cubic-bezier(.6,0,.9,.4); }
+  70% { transform: scale(1.05,.95); animation-timing-function: ease-out; }
+}
+@keyframes bot-question { 0% { transform: rotate(-5deg); } 50% { transform: rotate(2deg); } 100% { transform: rotate(0deg); } }
+@keyframes bot-question-gaze { 0%, 30%, 100% { transform: translate(0,0); } 60% { transform: translate(2px,-1px); } }
+@keyframes bot-idle-arrival { 0%, 100% { transform: scale(1); } 40% { transform: translateY(-2px) scale(.98,1.04); } 70% { transform: scale(1.03,.97); } }
+@keyframes bot-recoil { 0%, 100% { transform: translateX(0); } 40% { transform: translateX(-3px) rotate(-3deg); } }
+@keyframes bot-close { 0%, 100% { transform: scaleY(1); } 25% { transform: scaleY(.5); } 45% { transform: scaleY(.65); } 70% { transform: scaleY(.12); } }
+@keyframes bot-close-open { 0%, 60% { opacity: 1; } 70%, 100% { opacity: 0; } }
+@keyframes bot-close-sleep { 0%, 60% { opacity: 0; } 70%, 100% { opacity: 1; } }
+@keyframes bot-settle { 0% { transform: translateY(-1px); } 100% { transform: translateY(0); } }
+@keyframes bot-touch { 0%, 100% { transform: scale(1); } 35% { transform: scale(1.07,.92); } 65% { transform: scale(.97,1.04); } }
+@keyframes bot-idle-look { 0%, 100% { transform: translateX(0); } 35%, 65% { transform: translateX(2px); } }
+@keyframes bot-stretch { 0%, 100% { transform: scale(1); } 50% { transform: scale(.98,1.04); } }
+@keyframes bot-idle-tilt { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-2deg); } }
+
+@keyframes bot-signature {
+  0%, 13.3%, 100% { transform: rotate(0deg); }
+  1.9% { transform: rotate(var(--bot-roll-pre)); }
+  5.9% { transform: rotate(var(--bot-roll-top)); }
+  9.3% { transform: rotate(var(--bot-roll-land)); }
+}
+
+@keyframes bot-shadow {
+  0%, 13.3%, 100% { transform: scaleX(1); opacity: .16; }
+  1.9% { transform: scaleX(.9); }
+  5.9% { transform: scaleX(.72); opacity: .07; }
+  9.3% { transform: scaleX(.95); }
+}
+
+@keyframes bot-entry-signature {
+  0%, 100% { transform: rotate(0deg); }
+  14% { transform: rotate(var(--bot-roll-pre)); }
+  44% { transform: rotate(var(--bot-roll-top)); }
+  70% { transform: rotate(var(--bot-roll-land)); }
+}
+
+@keyframes bot-entry-shadow {
+  0%, 100% { transform: scaleX(1); opacity: .16; }
+  14% { transform: scaleX(.9); }
+  44% { transform: scaleX(.72); opacity: .07; }
+  70% { transform: scaleX(.95); }
+}

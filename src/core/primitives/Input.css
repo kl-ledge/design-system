@@ -1,0 +1,10 @@
+.ds-input {
+  box-sizing: border-box; width: 100%; height: var(--control-md); padding: 0 var(--space-3);
+  border: 1px solid var(--input); border-radius: var(--radius-sm);
+  background: var(--well); color: var(--foreground); font-size: var(--text-base);
+  transition: border-color var(--dur-hover) var(--ease-out);
+}
+.ds-input::placeholder { color: var(--muted-foreground); }
+.ds-input:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 2px color-mix(in srgb, var(--ring) 50%, transparent); }
+.ds-input[aria-invalid="true"] { border-color: var(--destructive); }
+.ds-input:disabled { opacity: .5; cursor: not-allowed; }
